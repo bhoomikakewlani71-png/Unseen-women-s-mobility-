@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="UNSEEN makes women's mobility experiences visible through data." />
+  <title>UNSEEN | Women's Mobility</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="UNSEEN home">UNSEEN<span>.</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#home">Home</a>
+      <a href="#explore">Explore Safety</a>
+      <a href="#planner">Journey Planner</a>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#feedback">Share Feedback</a>
+      <a href="#about">About Us</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow">WOMEN'S MOBILITY &amp; SAFETY INTELLIGENCE</p>
+        <h1>Your Journey.<br />Your Experience.<br /><em>Our Insight.</em></h1>
+        <p class="hero-text">Making women's mobility experiences visible through data. Explore travel experiences, understand common barriers and help build a clearer picture of everyday mobility.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#explore">Explore insights</a>
+          <a class="button button-outline" href="#feedback">Share your experience</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Decorative abstract journey illustration">
+        <div class="art-circle"></div><div class="art-line"></div>
+        <div class="art-card"><span class="art-dot"></span><strong>Your experience matters.</strong><small>Every response adds insight.</small></div>
+        <div class="art-label">MOVE • NOTICE • SHARE</div>
+      </div>
+    </section>
+
+    <section class="section intro-grid" id="explore">
+      <div>
+        <p class="eyebrow">EXPLORE SAFETY</p>
+        <h2>Understand the journey beyond the destination.</h2>
+      </div>
+      <div>
+        <p>Mobility is shaped by many things: lighting, public presence, infrastructure, transport access and personal comfort. UNSEEN brings these experiences together to support better understanding.</p>
+        <p class="note">Information shown here is based on the survey data connected to this project. It is not a live safety rating or a guarantee that any place or route is safe.</p>
+      </div>
+    </section>
+
+    <section class="section feature-grid">
+      <article class="feature-card">
+        <span class="feature-number">01</span><h3>Notice patterns</h3>
+        <p>Explore how travel conditions and experiences can differ across locations and times of day.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-number">02</span><h3>Understand barriers</h3>
+        <p>Learn about common environmental and practical factors that may affect a journey.</p>
+      </article>
+      <article class="feature-card">
+        <span class="feature-number">03</span><h3>Make experiences visible</h3>
+        <p>Share feedback so that individual experiences can contribute to a wider picture.</p>
+      </article>
+    </section>
+
+    <section class="section planner-section" id="planner">
+      <div class="section-heading">
+        <p class="eyebrow">JOURNEY PLANNER</p>
+        <h2>Plan with awareness.</h2>
+        <p>This section is an informational placeholder. It does not calculate or certify safe routes.</p>
+      </div>
+      <div class="planner-panel">
+        <label for="journeyArea">Area or destination</label>
+        <input id="journeyArea" type="text" placeholder="Enter an area name" />
+        <label for="journeyTime">Expected time of travel</label>
+        <select id="journeyTime"><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option></select>
+        <button class="button button-primary" id="plannerButton" type="button">View planning reminder</button>
+        <p class="form-message" id="plannerMessage" role="status">Use current local information and your own judgement when planning travel. This tool does not recommend a guaranteed safe route.</p>
+      </div>
+    </section>
+
+    <section class="section dashboard-section" id="dashboard">
+      <div class="section-heading">
+        <p class="eyebrow">DATA &amp; INSIGHTS</p>
+        <h2>Women's Mobility Dashboard</h2>
+        <p>Your existing Power BI report can be embedded in the space below once its approved secure embed link is available.</p>
+      </div>
+      <div class="dashboard-frame" id="dashboardFrame">
+        <div class="dashboard-placeholder">
+          <span class="placeholder-icon">↗</span>
+          <h3>Power BI report will appear here</h3>
+          <p>Add your authorised Power BI embed URL in <code>app.js</code>. Do not use “Publish to web” for private or identifiable survey data.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section feedback-section" id="feedback">
+      <div class="feedback-intro">
+        <p class="eyebrow">SHARE FEEDBACK</p>
+        <h2>Your experience can add to the insight.</h2>
+        <p>Share details about a journey. Please do not include your name, phone number, home address or other identifying information.</p>
+        <div class="privacy-note"><strong>Privacy note</strong><br />Only submit information you are comfortable sharing. This form is designed to save responses to the UNSEEN Supabase database.</div>
+      </div>
+      <form id="feedbackForm" class="feedback-form">
+        <div class="form-row">
+          <div class="field"><label for="area">Location / Area *</label><input id="area" name="area" required maxlength="120" placeholder="e.g. Gomti Nagar" /></div>
+          <div class="field"><label for="time_of_travel">Time of travel *</label><select id="time_of_travel" name="time_of_travel" required><option value="">Select time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Night</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="mode_of_transport">Mode of transport</label><select id="mode_of_transport" name="mode_of_transport"><option value="">Select mode</option><option>Walking</option><option>Public transport</option><option>Cab / Auto</option><option>Personal vehicle</option><option>Other</option></select></div>
+          <div class="field"><label for="lighting_condition">Lighting condition</label><select id="lighting_condition" name="lighting_condition"><option value="">Select condition</option><option>Good</option><option>Average</option><option>Poor</option><option>Not sure</option></select></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label for="public_presence">Public presence</label><select id="public_presence" name="public_presence"><option value="">Select level</option><option>High</option><option>Moderate</option><option>Low</option><option>Almost none</option><option>Not sure</option></select></div>
+          <div class="field"><label for="comfort_score">Comfort score (1–5)</label><select id="comfort_score" name="comfort_score"><option value="">Select score</option><option value="1">1 – Very uncomfortable</option><option value="2">2 – Uncomfortable</option><option value="3">3 – Neutral</option><option value="4">4 – Comfortable</option><option value="5">5 – Very comfortable</option></select></div>
+        </div>
+        <div class="field"><label for="environmental_concerns">Environmental concerns</label><textarea id="environmental_concerns" name="environmental_concerns" rows="3" maxlength="1000" placeholder="Lighting, roads, crowding, transport access, etc."></textarea></div>
+        <div class="field"><label for="behaviour_change">What did you do?</label><textarea id="behaviour_change" name="behaviour_change" rows="3" maxlength="1000" placeholder="For example, changed route, waited, changed transport, or no change."></textarea></div>
+        <div class="field"><label for="additional_comments">Additional comments (optional)</label><textarea id="additional_comments" name="additional_comments" rows="3" maxlength="1500" placeholder="Anything else you would like to share"></textarea></div>
+        <button class="button button-primary submit-button" id="submitButton" type="submit">Submit feedback</button>
+        <p id="formStatus" class="form-message" role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="section about-section" id="about">
+      <div>
+        <p class="eyebrow">ABOUT UNSEEN</p>
+        <h2>Making everyday mobility experiences visible.</h2>
+      </div>
+      <p>UNSEEN is a women's mobility and safety intelligence project that brings survey responses and data insights together. Its purpose is to help people understand reported experiences and identify areas that may need attention.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home">UNSEEN<span>.</span></a>
+    <p>Making women's mobility experiences visible through data.</p>
+    <small>Informational project. Dashboard insights and user-submitted feedback should be interpreted responsibly.</small>
+  </footer>
+</body>
+</html>
